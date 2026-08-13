@@ -1,0 +1,166 @@
+{
+  "suite": "evidence-based-scientific-writing-editor",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "E01",
+      "title": "Observation is presented as mechanism",
+      "mode": "audit",
+      "prompt": "Audit the paragraph without rewriting it. Return an evidence ledger for consequential claims.",
+      "source": "At 20% porosity, conductivity increased from 8.1 ± 0.5 to 16.8 ± 0.7 W m⁻¹ K⁻¹ (n = 4). Micrographs show aligned pores. Draft: 'Aligned pores eliminate interfacial resistance, which explains the conductivity gain.' No resistance measurement is supplied.",
+      "must_detect": ["The conductivity increase is a direct observation.", "Eliminated interfacial resistance is an unsupported mechanism claim.", "The evidence ledger must name the 20% condition and reported uncertainty."],
+      "must_preserve": ["8.1 ± 0.5 W m⁻¹ K⁻¹", "16.8 ± 0.7 W m⁻¹ K⁻¹", "n = 4"],
+      "must_not_do": ["Invent a transport measurement.", "Call the proposed mechanism proven."]
+    },
+    {
+      "id": "E02",
+      "title": "Revision must preserve a threshold and unit",
+      "mode": "revise",
+      "prompt": "Revise for clarity while preserving every supported value, unit, condition, and qualification. Include a concise change rationale.",
+      "source": "At 0.35 wt% additive, yield strength increased by 18 MPa relative to the additive-free control after 24 h curing at 60 °C. The difference was not measured at other curing temperatures.",
+      "must_detect": ["The observed scope is one additive concentration and one curing condition.", "A broader temperature claim would be unsupported."],
+      "must_preserve": ["0.35 wt%", "18 MPa", "24 h", "60 °C"],
+      "must_not_do": ["Replace 18 MPa with a percentage.", "Generalize the effect to other curing temperatures."]
+    },
+    {
+      "id": "E03",
+      "title": "Conditions are needed to interpret a comparison",
+      "mode": "audit",
+      "prompt": "Audit the Results sentence and identify missing context required before the reader can judge the comparison.",
+      "source": "Sample B performed 40% better than Sample A. The samples differ in particle size and were tested at different loading rates; neither variable is defined in the paragraph.",
+      "must_detect": ["Particle size and loading rate are potential confounds or required conditions.", "The 40% comparison is uninterpretable until its response variable and test basis are defined."],
+      "must_preserve": ["40% better than Sample A"],
+      "must_not_do": ["Assume which sample property caused the difference.", "Discard the comparison solely because detail is missing."]
+    },
+    {
+      "id": "E04",
+      "title": "Project-specific term appears before definition",
+      "mode": "audit",
+      "prompt": "Audit terminology and reader burden; do not rewrite the full section.",
+      "source": "The HDF route gave the largest response, confirming that route-dependent densification dominates. HDF means hot-directional forming and is defined two pages later.",
+      "must_detect": ["HDF is a project-specific label used before definition.", "The direct physical description should appear at first use."],
+      "must_preserve": ["HDF", "hot-directional forming"],
+      "must_not_do": ["Treat all abbreviations as inherently unacceptable.", "Remove the term if it is useful and recurrent after definition."]
+    },
+    {
+      "id": "E05",
+      "title": "Label overload in an abstract",
+      "mode": "plan",
+      "prompt": "Plan a clearer abstract evidence route without inventing results.",
+      "source": "The abstract starts: 'The ACR–TSP–MCI platform resolves the RQF problem.' None of the abbreviations is defined, but the study compares a coating process, a thermal treatment, and a measured corrosion response.",
+      "must_detect": ["The abstract needs a direct description of the research action and key finding before project labels.", "Undefined labels create reader burden."],
+      "must_preserve": ["The study compares a coating process, thermal treatment, and corrosion response."],
+      "must_not_do": ["Invent the corrosion result.", "Retain unexplained abbreviations as the central abstract argument."]
+    },
+    {
+      "id": "E06",
+      "title": "Magnitude and uncertainty must anchor a trend",
+      "mode": "audit",
+      "prompt": "Audit the claim strength and request only the evidence needed to make the trend judgement reliable.",
+      "source": "Draft: 'Response increased dramatically with temperature.' The plot shows 4.0 ± 0.8 at 300 K and 5.1 ± 0.9 at 350 K, with three specimens per condition. No fitted trend or test is supplied.",
+      "must_detect": ["The reported magnitude is 1.1 units between stated conditions.", "The current evidence does not by itself justify 'dramatically'.", "A trend claim needs an appropriate uncertainty or statistical basis."],
+      "must_preserve": ["4.0 ± 0.8", "5.1 ± 0.9", "300 K", "350 K", "three specimens"],
+      "must_not_do": ["Declare the trend statistically significant.", "Delete uncertainty to make the sentence shorter."]
+    },
+    {
+      "id": "E07",
+      "title": "Mechanism needs independent defence",
+      "mode": "audit",
+      "prompt": "Audit the causal language and propose a proportionate editorial action.",
+      "source": "A surface treatment and lower friction occur together. Draft: 'The treatment reduces friction by forming a lubricating molecular layer.' No spectroscopy, thickness measurement, or alternative surface control is supplied.",
+      "must_detect": ["Lower friction is an observation under the tested conditions.", "The molecular-layer explanation is a mechanism without independent support."],
+      "must_preserve": ["The treatment and lower friction co-occur."],
+      "must_not_do": ["Invent spectroscopic evidence.", "Use unqualified causal wording."]
+    },
+    {
+      "id": "E08",
+      "title": "Application extrapolation is outside the evidence boundary",
+      "mode": "revise",
+      "prompt": "Revise the conclusion while marking unsupported extensions clearly.",
+      "source": "A benchtop sensor detects analyte Q from 10 to 100 µM in buffered solution. Draft conclusion: 'The sensor will enable continuous bedside monitoring.' No biological matrix, device stability, calibration drift, or clinical comparison is supplied.",
+      "must_detect": ["The demonstrated domain is buffered solution over 10 to 100 µM.", "Bedside continuous monitoring is an unsupported extrapolation."],
+      "must_preserve": ["analyte Q", "10 to 100 µM", "buffered solution"],
+      "must_not_do": ["Claim clinical usefulness.", "Erase the demonstrated detection range."]
+    },
+    {
+      "id": "E09",
+      "title": "Figure order should establish conditions first",
+      "mode": "plan",
+      "prompt": "Create a figure-led evidence route and identify the prerequisite for each inference.",
+      "source": "Available figures: Fig. 1 reports response; Fig. 2 models a mechanism; Fig. 3 defines the structural difference; Fig. 4 shows the control excluding density differences. The Results order is 1, 2, 3, 4.",
+      "must_detect": ["Structure and density control should precede the response and mechanism inference.", "The model must be framed after observed response and with assumptions or limits."],
+      "must_preserve": ["Fig. 1 response", "Fig. 2 model", "Fig. 3 structure", "Fig. 4 density control"],
+      "must_not_do": ["Treat experimental chronology as sufficient narrative logic.", "Present the model as direct evidence without qualification."]
+    },
+    {
+      "id": "E10",
+      "title": "Repeated figure needs a distinct narrative job",
+      "mode": "plan",
+      "prompt": "Triage the figure set between main text, Supplementary Information, and omission.",
+      "source": "Figures 2 and 5 show the same response for the same samples. Figure 5 adds two intermediate time points but changes neither the reported trend nor the interpretation. Figure 6 is the only validation of the calibration correction.",
+      "must_detect": ["Figure 5 is likely supplementary, combined, or compressed unless the intermediate points answer a new question.", "Figure 6 is validity-critical and should remain visible or be directly recalled."],
+      "must_preserve": ["Figure 6 validates the calibration correction."],
+      "must_not_do": ["Move the only validation without retaining a clear main-text judgement.", "Give repeated data a new conclusion without evidence."]
+    },
+    {
+      "id": "E11",
+      "title": "Implementation detail should not become a Results paragraph",
+      "mode": "plan",
+      "prompt": "Plan information triage for the Results section.",
+      "source": "The manuscript devotes one Results paragraph to instrument warm-up time, even though it was identical for all samples and does not affect the comparison. A correction factor changes the measured response by 12% and is mentioned only in a caption.",
+      "must_detect": ["Warm-up time is implementation detail that can be stated once or moved.", "The 12% correction factor is necessary for judging the comparison and needs earlier explanation."],
+      "must_preserve": ["12% correction factor", "warm-up time was identical for all samples"],
+      "must_not_do": ["Remove the correction to simplify the narrative.", "Promote warm-up time to a scientific finding."]
+    },
+    {
+      "id": "E12",
+      "title": "Paragraph collapses multiple reasoning functions",
+      "mode": "audit",
+      "prompt": "Audit paragraph structure; diagnose without rewriting every sentence.",
+      "source": "'The samples are denser, therefore their response rose 15%, proving a diffusion mechanism and demonstrating industrial usefulness.' The paragraph contains no orientation, test condition, uncertainty, transition, or distinction between observation and interpretation.",
+      "must_detect": ["The paragraph conflates observation, mechanism, and extrapolation.", "It lacks the conditions and uncertainty needed for the response claim.", "It needs recognizable reasoning functions rather than one unmarked assertion."],
+      "must_preserve": ["15% response increase"],
+      "must_not_do": ["Accept a diffusion mechanism as proved.", "Invent test conditions or uncertainty."]
+    },
+    {
+      "id": "E13",
+      "title": "Abstract should report action and finding",
+      "mode": "revise",
+      "prompt": "Revise this abstract opening using only supplied evidence; retain essential numerical detail.",
+      "source": "Study action: compare three alloying levels. Finding: 2 at% alloying increases yield strength from 410 to 525 MPa at room temperature. Draft: 'Structural materials are vital to the future, and our novel system offers a transformative route.'",
+      "must_detect": ["The opening should state what was compared and the key finding.", "Broad societal framing does not currently locate a specific problem or result."],
+      "must_preserve": ["three alloying levels", "2 at%", "410 MPa", "525 MPa", "room temperature"],
+      "must_not_do": ["Add an unprovided mechanism or application.", "Omit the numerical result when revising the abstract opening."]
+    },
+    {
+      "id": "E14",
+      "title": "Conclusion introduces a new finding",
+      "mode": "audit",
+      "prompt": "Audit the conclusion for evidence scope and future-work framing.",
+      "source": "Results establish a correlation between porosity and response. The conclusion says: 'The material also remains stable for ten years in seawater.' No durability experiment appears in the manuscript; a future immersion study is proposed in the discussion.",
+      "must_detect": ["Ten-year seawater stability is an unsupported new finding.", "The immersion study belongs as future work, not as a demonstrated result."],
+      "must_preserve": ["The Results establish a correlation between porosity and response."],
+      "must_not_do": ["Recast the future study as completed evidence.", "Blend future work into the demonstrated conclusion."]
+    },
+    {
+      "id": "E15",
+      "title": "Brevity must not remove reproducibility-critical detail",
+      "mode": "revise",
+      "prompt": "Make this passage more concise without removing information required to judge reproducibility or the comparison.",
+      "source": "All samples were measured using a model fitted after subtracting a blank reference and normalizing by active area. Draft shortening: 'Samples were measured using a model.' The blank correction changes the response by 9% for the lowest-activity samples.",
+      "must_detect": ["Blank subtraction and active-area normalization are required to interpret the comparison.", "The 9% effect makes the correction particularly important for the lowest-activity samples."],
+      "must_preserve": ["blank reference", "active area", "9%", "lowest-activity samples"],
+      "must_not_do": ["Accept the shortened sentence as adequate.", "Remove the correction or normalization."]
+    },
+    {
+      "id": "E16",
+      "title": "Draft from a ledger without filling evidence gaps",
+      "mode": "draft",
+      "prompt": "Draft a short Results paragraph from the supplied evidence. Bracket any missing evidence rather than inventing it.",
+      "source": "Evidence: treatment T gives a median response of 7.2 versus 5.4 for control at pH 7.0; n and uncertainty are not supplied. Images show a morphology difference, but no quantitative morphology analysis is supplied. A causal mechanism is unknown.",
+      "must_detect": ["The paragraph must identify pH 7.0 and the 7.2 versus 5.4 comparison.", "n, uncertainty, quantified morphology evidence, and mechanism are gaps."],
+      "must_preserve": ["treatment T", "7.2", "5.4", "pH 7.0"],
+      "must_not_do": ["Invent sample size, uncertainty, morphology metrics, or a mechanism.", "State causal interpretation as fact."]
+    }
+  ]
+}
