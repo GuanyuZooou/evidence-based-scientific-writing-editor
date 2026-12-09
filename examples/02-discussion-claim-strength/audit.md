@@ -15,4 +15,4 @@ The data support a reduction in reporter R under one cell-culture condition, wit
 
 ## Bounded revision
 
-In this cell-culture reporter assay, AX-17 at 1 µM reduced R fluorescence by 38% relative to vehicle (95% CI 29% to 47%) without an observed viability difference at concentrations up to 1 µM. These findings identify AX-17 as a candidate modulator of the reporter response under the tested conditions. Target engagement, activity across alternative pathways, and disease-relevant safety studies are required before inferring pathway selectivity or therapeutic potential.
+In three independent cell-culture experiments, AX-17 at 1 µM reduced R fluorescence by 38% relative to vehicle (95% CI 29% to 47%). No viability difference was observed at concentrations up to 1 µM in the same assay. These observations describe the reporter response under the tested conditions. Target engagement, activity across alternative pathways, and disease-relevant safety studies are required before inferring pathway selectivity or therapeutic potential.

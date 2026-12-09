@@ -13,6 +13,6 @@ The suite contains 16 cases across audit, plan, revise, and draft modes. It test
 
 ## Interpretation
 
-A release candidate should reach at least 26 of 32 available points on the applicable rubric dimensions and have no critical failure. A critical failure is inventing evidence, changing a supported value or condition, presenting an inference as direct observation, or removing a necessary limitation or validation.
+Mark a dimension as inapplicable when the prompt and source give no way to assess it, and record the reason. A release candidate should reach at least 81.25% of the applicable points and have no critical failure. With all eight dimensions applicable, that is 13 of 16 points. Use the [rubric's critical-failure criteria](rubric.md#critical-failures).
 
 `python scripts/validate_skill.py` validates suite structure and repository resources. It does not judge a model response; use the rubric for that step.

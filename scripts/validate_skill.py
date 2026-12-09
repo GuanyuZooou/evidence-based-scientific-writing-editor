@@ -3,10 +3,13 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -113,6 +116,36 @@ def validate_evaluation_suite() -> None:
             require(isinstance(value, list) and value and all(isinstance(item, str) and item for item in value), f"{label}: '{field}' must be a non-empty string list.")
 
 
+def validate_public_docs() -> None:
+    english_pages = (
+        "README.md",
+        "docs/rules.md",
+        "examples/README.md",
+        "examples/04-water-uptake/README.md",
+        "examples/05-light-sensor/README.md",
+    )
+    for relative in english_pages:
+        english = ROOT / relative
+        chinese = english.with_suffix(".zh-CN.md")
+        for page, alternate in ((english, chinese), (chinese, english)):
+            text = read(page)
+            links = re.findall(r"\]\(([^)\s]+)\)", text)
+            label = page.relative_to(ROOT)
+            require(alternate.name in links, f"{label}: missing link to the other language.")
+            for link in links:
+                url = urlsplit(link)
+                if not url.scheme and not url.netloc and url.path:
+                    require((page.parent / unquote(url.path)).exists(), f"{label}: broken relative link {link}.")
+
+    catalog = read(SKILL_DIR / "references" / "rule-catalog.csv")
+    expected = [(row["rule_id"], row["confidence"]) for row in csv.DictReader(io.StringIO(catalog))]
+    require(len(expected) == 14, "The frozen rule catalog must contain 14 rules.")
+    for relative in ("docs/rules.md", "docs/rules.zh-CN.md"):
+        text = read(ROOT / relative)
+        actual = re.findall(r"^\| (R\d{2}) \| (STRONG|PROBABLE|TENTATIVE)\b", text, re.MULTILINE)
+        require(actual == expected, f"{relative}: rule IDs or confidence labels differ from the catalog.")
+
+
 def main() -> int:
     required_paths = (
         ROOT / "README.md",
@@ -129,6 +162,7 @@ def main() -> int:
     validate_templates()
     validate_examples()
     validate_evaluation_suite()
+    validate_public_docs()
 
     if ERRORS:
         print("Skill package validation failed:")
@@ -137,7 +171,10 @@ def main() -> int:
         return 1
 
     count = len(json.loads((ROOT / "evaluation" / "cases.json").read_text(encoding="utf-8"))["cases"])
-    print(f"Skill package validation passed: 3 examples, {count} evaluation cases, and reusable report templates are present.")
+    print(
+        "Skill package validation passed: 3 example fixtures, 2 bilingual walkthroughs, "
+        f"{count} evaluation cases, and reusable report templates."
+    )
     return 0
 
 
