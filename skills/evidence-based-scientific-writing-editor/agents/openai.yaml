@@ -1,4 +1,4 @@
 interface:
   display_name: "Evidence-Based Scientific Writing Editor"
-  short_description: "Audit scientific prose against evidence and reader needs"
-  default_prompt: "Use $evidence-based-scientific-writing-editor to audit this scientific draft for evidence, structure, terminology, and reader burden."
+  short_description: "Audit claims, figures, and scientific prose"
+  default_prompt: "Use $evidence-based-scientific-writing-editor to create an evidence ledger and audit this scientific draft for claims, figures, structure, and reader burden."
