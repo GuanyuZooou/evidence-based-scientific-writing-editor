@@ -95,6 +95,10 @@ Lead with what you observed. Give a proposed explanation the strength that its i
 - [Evidence ledger](skills/evidence-based-scientific-writing-editor/assets/evidence-ledger.md) · [Figure plan](skills/evidence-based-scientific-writing-editor/assets/figure-route.md) · [Revision report](skills/evidence-based-scientific-writing-editor/assets/revision-report.md)
 - [Behavioural evaluation cases and rubric](evaluation/README.md)
 
+## Learn a method from a set of papers
+
+[Distill Scientific Writing Method](https://github.com/GuanyuZooou/distill-scientific-writing-method#readme) starts with a defined set of papers and tests what editorial decisions can be learned from them. This Editor starts with your evidence and helps you apply editorial judgement to your own work. The two Skills run independently. You can bring a reviewed rule from the extraction into a separate editing task as context.
+
 ## Who shaped the project
 
 I am Guanyu Zou, the project maintainer. I defined the writing question that guides this Skill and set the priorities for the public method. An edit should be traceable to evidence, preserve the details a reader needs to judge it, and stop when further changes would add little. I specified compatibility, bilingual and publication-boundary checks for this release. Codex helped prepare the public documentation and teaching cases and ran the release checks. The behavioural checks used synthetic material. Researchers remain responsible for judging the evidence and approving the wording of their own papers. [Original Skill](https://github.com/GuanyuZooou/evidence-based-scientific-writing-editor/commit/9421eb47414f88fedcc6c0d7bc4a332c2d5ea15b) · [Release review](https://github.com/GuanyuZooou/evidence-based-scientific-writing-editor/pull/1).

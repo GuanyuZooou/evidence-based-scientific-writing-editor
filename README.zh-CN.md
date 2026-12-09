@@ -95,6 +95,10 @@ cp -R "$HOME/evidence-based-scientific-writing-editor/skills/evidence-based-scie
 - [证据台账](skills/evidence-based-scientific-writing-editor/assets/evidence-ledger.md) · [图序规划](skills/evidence-based-scientific-writing-editor/assets/figure-route.md) · [改写报告](skills/evidence-based-scientific-writing-editor/assets/revision-report.md)（英文模板）
 - [行为评测用例和评分表（英文）](evaluation/README.md)
 
+## 从一组论文中提炼方法
+
+[提炼科学写作方法（Distill Scientific Writing Method）](https://github.com/GuanyuZooou/distill-scientific-writing-method/blob/main/README.zh-CN.md)从一组范围明确的论文出发，检验其中哪些编辑判断值得借鉴。本编辑 Skill 从你已有的证据出发，帮助你在自己的研究写作中做出编辑决定。两个 Skill 各自运行。你可以把已复核的规则作为背景，手动带入另一次编辑任务。
+
 ## 我与 AI 各做了什么
 
 我是 Guanyu Zou，是这个项目的维护者。我明确了 Skill 要帮科研人员回答的写作问题，也设定了公开方法的取舍：编辑判断要有证据可查，保留读者作判断所需的细节，继续修改已无助于判断时就停。我要求在发布前检查 Skill 兼容性、中英文内容和公开边界。Codex 协助编写公开文档和教学案例，并执行发布检查。行为检查使用的是合成材料。论文中的证据判断和最终措辞，仍由研究作者负责。[初版 Skill](https://github.com/GuanyuZooou/evidence-based-scientific-writing-editor/commit/9421eb47414f88fedcc6c0d7bc4a332c2d5ea15b) · [发布审查](https://github.com/GuanyuZooou/evidence-based-scientific-writing-editor/pull/1)。
